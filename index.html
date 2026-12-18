@@ -120,8 +120,13 @@ a.sub-cta-big:focus-visible{outline:3px solid #6ee7b7;outline-offset:3px}
 .sub-hero-card .sub-grid{gap:16px}
 .sub-hero-card .chk{background:#fff}
 .sub-hero-card button.sub-btn{padding:11px 26px;font-size:15px}
-.sub-iidlane{margin:16px 0 0;padding:10px 14px;background:#fff;border:1px solid #cfe3ee;border-radius:8px;font-size:13.5px;color:#344054}
-.sub-iidlane a{color:#0b4f6c;font-weight:600}
+.chk-opt{background:#fff;border:1px solid #cfe3ee;padding:9px 13px;line-height:1.4;align-items:flex-start}
+.chk-opt input{margin-top:2px;flex:0 0 auto}
+.chk-opt a{color:#0b4f6c;font-weight:600}
+.sub-privacy{margin:18px 0 0;padding:14px 16px;background:#fff;border:1px solid #cfe3ee;border-radius:10px;font-size:13px;line-height:1.55;color:#344054}
+.sub-privacy h3{margin:0 0 8px;font-size:13.5px;font-weight:700;color:#0b3d54}
+.sub-privacy ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.sub-privacy a{color:#0b4f6c;font-weight:600}
 footer .credit{margin-top:6px;font-weight:600;color:var(--ink)}
 @media (max-width:520px){.sub-hero-card{padding:18px 16px}.sub-hero-title{font-size:21px}}
 
@@ -255,13 +260,27 @@ button.sub-btn:disabled{opacity:.6;cursor:wait}
           </div>
         </div>
 
+        <div class="sub-field">
+          <label class="chk chk-opt" for="subIidlane">
+            <input id="subIidlane" type="checkbox" name="iidlaneConsent" value="1">
+            <span>Soovin saada ka <a href="https://iidlane.ee" target="_blank" rel="noopener">iidlane.ee</a> infot ja uudiseid <span class="muted">(valikuline)</span></span>
+          </label>
+        </div>
+
         <div class="sub-actions">
           <button id="subBtn" type="submit" class="sub-btn">Telli teavitused</button>
         </div>
         <div id="subMsg" class="sub-msg" role="status" aria-live="polite"></div>
       </form>
-      <p class="sub-iidlane">Teavituste tellimisega liitud ühtlasi <a href="https://iidlane.ee" target="_blank" rel="noopener">iidlane.ee</a> uudiskirjaga. Igas kirjas on ühe klõpsuga loobumislink.</p>
-      <p class="sub-note">Privaatsus: sinu e-posti aadressi kasutatakse sinu valitud Hiiumaa dokumendiregistri teavituste ja <a href="https://iidlane.ee" target="_blank" rel="noopener">iidlane.ee</a> info saatmiseks ning seda ei jagata kolmandatele osapooltele. Igas saadetud kirjas on ühe klõpsuga loobumislink.</p>
+      <div class="sub-privacy" id="privaatsus">
+        <h3>Privaatsusteade</h3>
+        <ul>
+          <li><strong>Vastutav töötleja:</strong> Korruptsioonivaba Hiiumaa MTÜ (kontakt: Palle Kõlar, <a href="mailto:pallekolar@gmail.com">pallekolar@gmail.com</a>).</li>
+          <li><strong>Eesmärk:</strong> valitud Hiiumaa dokumendiregistri teavituste saatmine ning eraldi nõusolekul <a href="https://iidlane.ee" target="_blank" rel="noopener">iidlane.ee</a> info saatmine. Uued tellimused aktiveeruvad pärast e-kirjaga saadetava kinnituslingi klõpsamist.</li>
+          <li><strong>Volitatud töötlejad:</strong> Cloudflare (tellimuste haldus ja küpsistevaba külastusstatistika) ja Brevo (e-kirjade edastamine). Andmeid ei jagata teistele kolmandatele osapooltele.</li>
+          <li><strong>Õigused:</strong> igas kirjas on ühe klõpsuga loobumislink; oma andmete kohta pärimiseks, kustutamiseks või avalikus registris ekslikult ilmunud isikuandmete eemaldamise taotlemiseks kirjuta aadressile <a href="mailto:pallekolar@gmail.com">pallekolar@gmail.com</a>.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -465,6 +484,7 @@ renderDocs();
     const btn = $("subBtn");
     const email = $("subEmail").value.trim();
     const events = Array.from(form.querySelectorAll('input[name="subEvent"]:checked')).map(x => x.value);
+    const iidlaneConsent = Boolean($("subIidlane") && $("subIidlane").checked);
     const docTypes = [];
     const keyword = "";
 
@@ -487,7 +507,7 @@ renderDocs();
       const res = await fetch(form.dataset.endpoint, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({email, events, docTypes, keyword})
+        body: JSON.stringify({email, events, docTypes, keyword, iidlaneConsent})
       });
       const data = await res.json().catch(() => ({}));
       if(res.ok && data.ok){
