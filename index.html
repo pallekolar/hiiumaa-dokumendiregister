@@ -97,7 +97,30 @@ button.cmp:hover{background:var(--brand2);color:#fff}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 18px 30px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.cmp-grid{grid-template-columns:1fr}}
 @media (max-width:520px){.kpi .val{font-size:26px}header.top h1{font-size:22px}.row{grid-template-columns:110px 1fr}}
+nav.topnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+nav.topnav a{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:500;text-decoration:none}
+nav.topnav a:hover{background:rgba(255,255,255,.24);text-decoration:none}
+nav.topnav a.cta{background:#fff;color:#0b3d54;border-color:#fff;font-weight:600}
+nav.topnav a.cta:hover{background:#e8f4fa}
+.sub-card{max-width:780px}
+.sub-grid{display:grid;gap:16px}
+.sub-field label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--ink)}
+.sub-field input[type=email],.sub-field input[type=text]{width:100%;max-width:440px;border:1px solid #cfd5df;border-radius:8px;padding:9px 12px;font-size:14.5px;background:#fff;color:var(--ink)}
+.sub-field input:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(20,121,166,.15)}
+.chk-group{display:flex;flex-wrap:wrap;gap:8px 14px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:14px;cursor:pointer;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 11px;user-select:none}
+.chk input{margin:0;accent-color:var(--brand);width:16px;height:16px}
+.sub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+button.sub-btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:14.5px;font-weight:600;cursor:pointer}
+button.sub-btn:hover{background:var(--brand2)}
+button.sub-btn:disabled{opacity:.6;cursor:wait}
+.sub-msg{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:14px;display:none}
+.sub-msg.ok{display:block;background:#e8f6ee;color:#145a32;border:1px solid #a9dfbf}
+.sub-msg.err{display:block;background:#fdecea;color:#922b21;border:1px solid #f5b7b1}
+.sub-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
+
 </style>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4311ea450ea8444e95f214132a6d2a4e"}'></script>
 </head>
 <body>
 <header class="top">
@@ -110,6 +133,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 18px 30p
       <span class="badge">Jälgitavaid kandeid kokku: 636</span>
       <span class="badge">Kontroll toimub kord tunnis</span>
     </div>
+    <nav class="topnav" aria-label="Lehe osad">
+      <a href="#vordlus">Versioonivõrdlus</a>
+      <a href="#haired">Häired ja muudatused</a>
+      <a href="#register">Dokumendiregister</a>
+      <a href="#kontrollid">Viimased kontrollid</a>
+      <a href="#teavitused" class="cta">✉ Telli e-maili teavitused</a>
+    </nav>
   </div>
 </header>
 <main class="wrap">
@@ -179,6 +209,54 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 18px 30p
         <thead><tr><th>Kontroll</th><th>Lõppes</th><th>Olek</th><th>Kandeid</th><th>Häireid</th><th>Kestus</th></tr></thead>
         <tbody><tr><td class="nowrap">#32</td><td class="nowrap">18.12.2026 02:31 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">0</td><td class="nowrap">9 min 13 s</td></tr><tr><td class="nowrap">#31</td><td class="nowrap">18.12.2026 01:03 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">0</td><td class="nowrap">8 min 23 s</td></tr><tr><td class="nowrap">#30</td><td class="nowrap">17.12.2026 23:53 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">0</td><td class="nowrap">7 min 57 s</td></tr><tr><td class="nowrap">#29</td><td class="nowrap">17.12.2026 22:57 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">0</td><td class="nowrap">8 min 17 s</td></tr><tr><td class="nowrap">#28</td><td class="nowrap">17.12.2026 21:53 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">0</td><td class="nowrap">8 min 21 s</td></tr><tr><td class="nowrap">#27</td><td class="nowrap">17.12.2026 20:54 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">0</td><td class="nowrap">7 min 56 s</td></tr><tr><td class="nowrap">#26</td><td class="nowrap">17.12.2026 20:02 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">0</td><td class="nowrap">8 min 06 s</td></tr><tr><td class="nowrap">#25</td><td class="nowrap">17.12.2026 19:00 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">1</td><td class="nowrap">7 min 54 s</td></tr><tr><td class="nowrap">#24</td><td class="nowrap">17.12.2026 17:53 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">635</td><td class="nowrap">3</td><td class="nowrap">14 min 29 s</td></tr><tr><td class="nowrap">#23</td><td class="nowrap">17.12.2026 17:37 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">633</td><td class="nowrap">2</td><td class="nowrap">111 min 16 s</td></tr><tr><td class="nowrap">#22</td><td class="nowrap">17.12.2026 14:53 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">629</td><td class="nowrap">0</td><td class="nowrap">7 min 56 s</td></tr><tr><td class="nowrap">#21</td><td class="nowrap">17.12.2026 13:58 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">628</td><td class="nowrap">6</td><td class="nowrap">8 min 07 s</td></tr><tr><td class="nowrap">#20</td><td class="nowrap">17.12.2026 13:00 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">627</td><td class="nowrap">5</td><td class="nowrap">8 min 16 s</td></tr><tr><td class="nowrap">#19</td><td class="nowrap">17.12.2026 12:01 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">626</td><td class="nowrap">18</td><td class="nowrap">8 min 59 s</td></tr><tr><td class="nowrap">#18</td><td class="nowrap">17.12.2026 10:59 EET</td><td><span class="tag ok">Õnnestus</span></td><td class="nowrap">622</td><td class="nowrap">0</td><td class="nowrap">27 min 38 s</td></tr></tbody>
       </table>
+    </div>
+  </section>
+
+  <section id="teavitused">
+    <h2>Telli e-maili teavitused</h2>
+    <div class="card sub-card">
+      <p style="margin:0 0 14px;color:var(--muted)">Saa automaatne e-kiri, kui Hiiumaa Vallavalitsuse avalikus dokumendiregistris ilmub sinu valitud filtritele vastav muudatus, kustutamine või hilinenud kanne.</p>
+      <form id="subForm" class="sub-grid" data-endpoint="https://hiiumaa-register-alerts.hiiumaa-register.workers.dev/subscribe" novalidate>
+        <div class="sub-field">
+          <label class="lbl" for="subEmail">Sinu e-posti aadress</label>
+          <input id="subEmail" name="email" type="email" required autocomplete="email" placeholder="nimi@näide.ee">
+        </div>
+
+        <div class="sub-field">
+          <label class="lbl">Milliste sündmuste kohta soovid teavitust?</label>
+          <div class="chk-group">
+            <label class="chk"><input type="checkbox" name="subEvent" value="deletion" checked> Kustutamised</label>
+            <label class="chk"><input type="checkbox" name="subEvent" value="content_change" checked> Sisu- ja metaandmete muudatused</label>
+            <label class="chk"><input type="checkbox" name="subEvent" value="file_change" checked> Failimuudatused</label>
+            <label class="chk"><input type="checkbox" name="subEvent" value="late_entry" checked> Hilinenud kanded (+2 päeva)</label>
+          </div>
+        </div>
+
+        <div class="sub-field">
+          <label class="lbl">Dokumendiliigi filter (valikuline)</label>
+          <div class="chk-group">
+            <label class="chk"><input type="checkbox" id="subAllTypes" checked> Kõik dokumendiliigid</label>
+            <label class="chk"><input type="checkbox" name="subDocType" value="Korraldus"> Korraldus</label>
+            <label class="chk"><input type="checkbox" name="subDocType" value="Leping"> Leping</label>
+            <label class="chk"><input type="checkbox" name="subDocType" value="Kiri"> Kiri</label>
+            <label class="chk"><input type="checkbox" name="subDocType" value="Käsund"> Käsund</label>
+            <label class="chk"><input type="checkbox" name="subDocType" value="Õigusakt"> Õigusakt</label>
+            <label class="chk"><input type="checkbox" name="subDocType" value="Protokoll"> Protokoll</label>
+            <label class="chk"><input type="checkbox" name="subDocType" value="Avaldus"> Avaldus</label>
+          </div>
+        </div>
+
+        <div class="sub-field">
+          <label class="lbl" for="subKeyword">Märksõna filter (valikuline, nt Kärdla, kool, hange)</label>
+          <input id="subKeyword" name="keyword" type="text" maxlength="120" placeholder="nt Kärdla, kool, hange">
+        </div>
+
+        <div class="sub-actions">
+          <button id="subBtn" type="submit" class="sub-btn">Telli teavitused</button>
+        </div>
+        <div id="subMsg" class="sub-msg" role="status" aria-live="polite"></div>
+      </form>
+      <p class="sub-note">Privaatsus: sinu e-posti aadressi kasutatakse ainult sinu valitud Hiiumaa dokumendiregistri teavituste saatmiseks ja seda ei jagata kolmandatele osapooltele. Igas saadetud kirjas on ühe klõpsuga loobumislink.</p>
     </div>
   </section>
 </main>
@@ -370,6 +448,68 @@ $("docStatus").addEventListener("change", ev => { docStatus = ev.target.value; p
 $("prevPage").addEventListener("click", () => { page--; renderDocs(); });
 $("nextPage").addEventListener("click", () => { page++; renderDocs(); });
 renderDocs();
+
+/* ---------- Email subscription form ---------- */
+(function initSub(){
+  const form = $("subForm");
+  if(!form) return;
+  const allCb = $("subAllTypes");
+  const typeCbs = Array.from(form.querySelectorAll('input[name="subDocType"]'));
+  allCb.addEventListener("change", () => {
+    if(allCb.checked) typeCbs.forEach(cb => cb.checked = false);
+  });
+  typeCbs.forEach(cb => cb.addEventListener("change", () => {
+    if(cb.checked) allCb.checked = false;
+    else if(!typeCbs.some(x => x.checked)) allCb.checked = true;
+  }));
+
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const msg = $("subMsg");
+    const btn = $("subBtn");
+    const email = $("subEmail").value.trim();
+    const events = Array.from(form.querySelectorAll('input[name="subEvent"]:checked')).map(x => x.value);
+    const docTypes = allCb.checked ? [] : typeCbs.filter(x => x.checked).map(x => x.value);
+    const keyword = $("subKeyword").value.trim();
+
+    msg.className = "sub-msg";
+    msg.textContent = "";
+    if(!email){
+      msg.className = "sub-msg err";
+      msg.textContent = "Palun sisesta oma e-posti aadress.";
+      return;
+    }
+    if(!events.length){
+      msg.className = "sub-msg err";
+      msg.textContent = "Vali vähemalt üks teavituse liik.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Salvestan...";
+    try {
+      const res = await fetch(form.dataset.endpoint, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email, events, docTypes, keyword})
+      });
+      const data = await res.json().catch(() => ({}));
+      if(res.ok && data.ok){
+        msg.className = "sub-msg ok";
+        msg.textContent = data.message || "Tellimus salvestatud!";
+      } else {
+        msg.className = "sub-msg err";
+        msg.textContent = data.error || "Tellimuse salvestamine ebaõnnestus. Proovi uuesti.";
+      }
+    } catch (e) {
+      msg.className = "sub-msg err";
+      msg.textContent = "Ühendus teavitusteenusega ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Telli teavitused";
+    }
+  });
+})();
 })();
 
 </script>
